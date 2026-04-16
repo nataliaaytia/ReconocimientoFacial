@@ -1,0 +1,30 @@
+
+CREATE TABLE alumnos_v3 (
+    id_alumno VARCHAR(50) PRIMARY KEY, 
+    nombre VARCHAR(255), 
+    encodings BYTEA
+);
+
+CREATE TABLE materias_v3 (
+    id_materia SERIAL PRIMARY KEY, 
+    siglas VARCHAR(20) UNIQUE, 
+    nombre_materia VARCHAR(100), 
+    docente VARCHAR(100), 
+    horario VARCHAR(100)
+);
+
+CREATE TABLE inscripciones_v3 (
+    id_alumno VARCHAR(50) REFERENCES alumnos_v3(id_alumno), 
+    id_materia INT REFERENCES materias_v3(id_materia), 
+    PRIMARY KEY (id_alumno, id_materia)
+);
+
+CREATE TABLE asistencia_logs_v3 (
+    id SERIAL PRIMARY KEY, 
+    id_estudiante VARCHAR(50), 
+    nombre VARCHAR(255), 
+    curso VARCHAR(150), 
+    fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    estado VARCHAR(20)
+);
+
