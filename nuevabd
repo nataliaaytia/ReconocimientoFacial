@@ -1,0 +1,70 @@
+CREATE TABLE usuarios_v3 (
+    id SERIAL PRIMARY KEY,
+    usuario TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL
+);
+
+
+CREATE TABLE alumnos_v3 (
+    id_alumno VARCHAR(50) PRIMARY KEY, 
+    nombre VARCHAR(255) NOT NULL, 
+    encodings BYTEA NOT NULL
+);
+
+CREATE TABLE materias_v3 (
+    siglas VARCHAR(20) PRIMARY KEY,
+    nombre_materia VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE paralelos_v3 (
+    id_paralelo SERIAL PRIMARY KEY,
+    siglas_materia VARCHAR(20) REFERENCES materias_v3(siglas) ON DELETE CASCADE,
+    nombre_paralelo VARCHAR(20) NOT NULL,
+    docente VARCHAR(100) NOT NULL,
+    horario TEXT, 
+    UNIQUE (siglas_materia, nombre_paralelo)
+);
+
+
+CREATE TABLE inscripciones_v3 (
+    id_alumno VARCHAR(50) REFERENCES alumnos_v3(id_alumno) ON DELETE CASCADE, 
+    id_paralelo INT REFERENCES paralelos_v3(id_paralelo) ON DELETE CASCADE, 
+    PRIMARY KEY (id_alumno, id_paralelo)
+);
+
+
+CREATE TABLE asistencia_logs_v3 (
+    id_log SERIAL PRIMARY KEY, 
+    id_estudiante VARCHAR(50) REFERENCES alumnos_v3(id_alumno) ON DELETE CASCADE, 
+    curso VARCHAR(150),
+    fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    estado VARCHAR(20) NOT NULL
+);
+
+INSERT INTO materias_v3 (siglas, nombre_materia) VALUES 
+('SIS111', 'Introducción a la Programación'),
+('SIS123', 'Ingenieria de Sistemas'),
+('SIS112', 'Programacion I'),
+('SIS133', 'Arquitectura Computacional y Sistemas Operativos'),
+('SIS113', 'Programacion II'),
+('SIS122', 'Bases De Datos I'),
+('SIS211', 'Estructura de Datos'),
+
+('SIS214', 'Tecnologias Web I'),
+('SIS221', 'Bases de Datos II'),
+('SIS225', 'Sistemas de Informacion'),
+
+('SIS212', 'Programacion de Dispositivos Moviles'),
+('SIS215', 'Tecnologias Web II'),
+('SIS251', 'Ingenieria de Datos'),
+('SIS226', 'Sistemas de Soporte a las Decisiones Gerenciales'),
+('SIS231', 'Redes de computadoras I'),
+('SIS213', 'Ingenieria de Software'),
+('SIS216', 'Modelado, Dinamica de Sistemas y Simulacion')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO usuarios_v3 (usuario, password) 
+VALUES ('admin', '12345');
+
+select * from materias_v3;
+select * from usuarios_v3;
